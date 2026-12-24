@@ -6,10 +6,25 @@
     <meta name="robots" content="noindex">
     <title>Mitali Palekar - Resume</title>
     <link rel="shortcut icon" href="/assets/images/favicon.png">
-    <script>location.replace('/assets/resume.pdf');</script>
-    <meta http-equiv="refresh" content="0; url=/assets/resume.pdf">
+    <style>
+      html, body { margin: 0; height: 100%; }
+      #pdf { display: none; width: 100%; height: 100%; border: 0; }
+      #page img { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; }
+      .show-pdf { overflow: hidden; }
+      .show-pdf #pdf { display: block; }
+      .show-pdf #page { display: none; }
+    </style>
   </head>
   <body>
-    <a href="/assets/resume.pdf">View my resume</a>
+    <!-- Desktop browsers show the PDF itself. Phones, which often can't embed PDFs, show an image that opens the PDF.
+         When updating the resume, replace both assets/resume.pdf and assets/images/resume.png. -->
+    <iframe id="pdf" title="Mitali Palekar's resume"></iframe>
+    <a id="page" href="/assets/resume.pdf"><img src="/assets/images/resume.png" width="1700" height="2200" alt="Mitali Palekar's resume (opens the PDF)"></a>
+    <script>
+      if (navigator.pdfViewerEnabled && window.matchMedia('(min-width: 769px) and (pointer: fine)').matches) {
+        document.getElementById('pdf').src = '/assets/resume.pdf';
+        document.body.className = 'show-pdf';
+      }
+    </script>
   </body>
 </html>
